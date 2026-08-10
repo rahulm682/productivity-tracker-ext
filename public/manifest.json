@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "Intent Tracker",
+    "version": "1.0.0",
+    "description": "Track and categorize browsing intent.",
+    "action": {
+        "default_popup": "index.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "permissions": [
+        "tabs",
+        "storage",
+        "alarms",
+        "idle"
+    ],
+    "host_permissions": [
+        "http://localhost:9001/*",
+        "http://localhost:8000/*",
+        "https://rahul.maurya.com/*"
+    ]
+}
