@@ -76,7 +76,7 @@ async function handleTabSwitch(tabId) {
 
     try {
         const tab = await chrome.tabs.get(tabId);
-        if (tab && tab.url && !tab.url.startsWith("chrome://")) {
+        if (tab && tab.url && (tab.url.startsWith("http://") || tab.url.startsWith("https://"))) {
             const now = Date.now();
             const newSession = {
                 id: crypto.randomUUID(),

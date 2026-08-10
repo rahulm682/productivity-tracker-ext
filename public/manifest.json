@@ -3,11 +3,19 @@
     "name": "Intent Tracker",
     "version": "1.0.0",
     "description": "Track and categorize browsing intent.",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "productivity-tracker@rahulmaurya.com",
+            "strict_min_version": "115.0"
+        }
+    },
     "action": {
         "default_popup": "index.html"
     },
     "background": {
-        "service_worker": "background.js"
+        "scripts": [
+            "background.js"
+        ]
     },
     "content_scripts": [
         {
